@@ -1,0 +1,188 @@
+{
+  "project": "pioline",
+  "vision": "Calm gym + nutrition companion. Native iOS meets Arc browser — zero friction, full clarity.",
+  "stack": "Next.js 14 App Router, TypeScript strict, Tailwind CSS, Framer Motion, Claude Vision API, lucide-react, Plus Jakarta Sans",
+  "stories": [
+    {
+      "id": 1,
+      "title": "Project Setup + Design System",
+      "description": "Scaffold the Next.js 14 App Router project with TypeScript strict mode, Tailwind CSS with CSS variables, Plus Jakarta Sans via next/font, global design tokens (colors, spacing, radius), and Framer Motion installed. Establish the warm light theme (near-white backgrounds, one bold accent, neutral grays) documented in DESIGN_SYSTEM.md.",
+      "acceptance": [
+        "npx tsc --noEmit passes with zero errors",
+        "npm run build succeeds",
+        "globals.css defines all CSS variables: --background, --foreground, --accent, --muted, --card, --border, --radius",
+        "Plus Jakarta Sans loaded via next/font and applied as default body font",
+        "DESIGN_SYSTEM.md written with vision statement, color palette, typography scale, and animation defaults",
+        "Tailwind config extends theme with custom colors referencing CSS variables"
+      ],
+      "status": "pending",
+      "mvp_defer": false
+    },
+    {
+      "id": 2,
+      "title": "Shared UI Components with Framer Motion",
+      "description": "Build the reusable component library: Card, Button, ProgressRing, ProgressBar, Skeleton, BottomNav, and PageTransition wrapper. All interactive elements must have hover/tap Framer Motion states. Stagger animations on list mounts.",
+      "acceptance": [
+        "Card component with hover lift animation (y: -2, shadow increase)",
+        "Button component with tap scale animation and loading spinner state",
+        "ProgressRing SVG component accepting value/max/color props, animates on mount",
+        "ProgressBar component with animated fill transition",
+        "Skeleton component for loading states matching card/text dimensions",
+        "BottomNav with 4 tabs: Today, Gym, Food, Prep — active tab has accent indicator with layout animation",
+        "PageTransition wrapper applies fade+slide on route change"
+      ],
+      "status": "pending",
+      "mvp_defer": false
+    },
+    {
+      "id": 3,
+      "title": "Today Screen — Daily Summary Dashboard",
+      "description": "The primary landing screen showing a daily macro summary (calories + protein + carbs + fat as progress rings/bars), today's workout status card, and the AI next-best-action recommendation card. This is the heart of the app.",
+      "acceptance": [
+        "Today screen renders macro progress section with four indicators showing consumed vs target",
+        "Workout status card shows today's session state (scheduled/done/missed) with one-tap mark-done action",
+        "AI next-best-action card shows a single actionable recommendation with a CTA button",
+        "Screen loads with skeleton states while data resolves",
+        "All cards animate in with staggered entrance on mount",
+        "Date header shows today's date and a greeting"
+      ],
+      "status": "pending",
+      "mvp_defer": false
+    },
+    {
+      "id": 4,
+      "title": "Workout Target Setup + Session Tracking",
+      "description": "Allow users to set a weekly workout frequency target (1-7x/week) and track each day's session status. The weekly calendar view shows done/missed/rescheduled states per day with a weekly progress counter.",
+      "acceptance": [
+        "Gym tab shows current week as 7-day strip with each day's session status",
+        "Tap a day to cycle through: scheduled → done → missed → rescheduled",
+        "Weekly progress counter displays (e.g. '2 / 4 this week')",
+        "Weekly target is read from settings (defaults to 3)",
+        "Session state persists in localStorage",
+        "Missed session triggers a recovery suggestion inline below the calendar"
+      ],
+      "status": "pending",
+      "mvp_defer": false
+    },
+    {
+      "id": 5,
+      "title": "Workout Streak Tracking + Miss Recovery Suggestions",
+      "description": "Track the user's consecutive-week streak of meeting their workout target. Display streak prominently and show a contextual recovery suggestion card when a session is marked missed.",
+      "acceptance": [
+        "Streak counter shows consecutive weeks where target was met, displayed on Gym tab",
+        "8-week heatmap strip shows historical week completion",
+        "Streak resets if a week ends without meeting the target",
+        "Miss recovery card appears after marking a session missed: suggests concrete rescheduling action (e.g. 'Add a session on Sunday to still hit 4x')",
+        "Recovery suggestion dismissed with swipe or tap"
+      ],
+      "status": "pending",
+      "mvp_defer": false
+    },
+    {
+      "id": 6,
+      "title": "Food Logging — Photo Analysis via Claude Vision API",
+      "description": "Core food logging method: user takes or uploads a meal photo, the app sends it to Claude Vision API, which returns estimated calories and macros. User reviews and confirms the editable entry.",
+      "acceptance": [
+        "Camera/gallery button accessible from Food tab and Today screen quick-action",
+        "Photo sent to /api/vision/analyze endpoint which calls Claude Vision API",
+        "Response returns: food name estimate, calories, protein, carbs, fat within 5s",
+        "Editable confirmation form pre-filled with estimates before confirming log",
+        "Confirmed entry appears in today's food log with photo thumbnail and timestamp",
+        "Error state handles API failure gracefully with manual entry fallback"
+      ],
+      "status": "pending",
+      "mvp_defer": false
+    },
+    {
+      "id": 7,
+      "title": "Food Logging — Nutrition Label Parsing",
+      "description": "Dedicated 'scan label' mode: photograph a packaged food's nutrition label and have Claude Vision extract exact values. User adjusts serving multiplier before logging.",
+      "acceptance": [
+        "'Scan Label' option distinct from meal photo in the food log flow",
+        "Claude Vision API extracts: calories, protein, carbs, fat, serving size from label photo",
+        "Serving size multiplier input (e.g. 1.5x serving) adjusts all values proportionally",
+        "Parsed values auto-fill the manual entry form for final review",
+        "Confidence indicator shown if parse quality seems low (fallback to manual edit)"
+      ],
+      "status": "pending",
+      "mvp_defer": false
+    },
+    {
+      "id": 8,
+      "title": "Food Logging — Manual Entry + Saved Favorites",
+      "description": "Manual food entry form as fallback and primary method for users who prefer typing. Any logged entry can be saved as a favorite for one-tap re-logging.",
+      "acceptance": [
+        "Manual entry form: food name, calories, protein (g), carbs (g), fat (g)",
+        "Form validation — numeric fields reject non-numeric input, calories required",
+        "Save-as-favorite toggle on entry confirmation screen",
+        "Favorites section at top of Food tab with one-tap re-log button",
+        "Favorites list supports rename and delete via swipe action",
+        "Favorites persist in localStorage"
+      ],
+      "status": "pending",
+      "mvp_defer": false
+    },
+    {
+      "id": 9,
+      "title": "Macro Tracking — Daily Targets + Visual Progress + Gap Calculator",
+      "description": "Set daily macro targets and see real-time visual progress throughout the day. Gap calculator shows exactly what the user still needs to hit their targets.",
+      "acceptance": [
+        "Four macro progress rings or segmented bars: calories, protein, carbs, fat",
+        "Each ring shows consumed/target and animates when values update",
+        "Gap section below rings: 'You still need: 42g protein, 800 kcal'",
+        "Over-target state visually distinct (ring overflows or changes color to warning)",
+        "Macro summary updates in real-time after each food log",
+        "Daily log resets at midnight"
+      ],
+      "status": "pending",
+      "mvp_defer": false
+    },
+    {
+      "id": 10,
+      "title": "AI Next-Best-Action Recommendation Engine",
+      "description": "Evaluate the user's current day data (macros logged, workout status, time of day) and surface a single actionable recommendation card on the Today screen. Powered by Claude API with rule-based fallbacks.",
+      "acceptance": [
+        "/api/recommend endpoint accepts: macros_consumed, macros_target, workout_status, time_of_day",
+        "Returns a single recommendation object: { action, reason, cta_label, cta_route }",
+        "Recommendation card on Today screen renders action with clear CTA button",
+        "Card refreshes after any log action (meal logged, session marked)",
+        "Rule-based fallback if API unavailable: morning without breakfast → 'Log your breakfast', evening workout not done → 'Did you work out today?'",
+        "Recommendation copy is concise (max 2 sentences)"
+      ],
+      "status": "pending",
+      "mvp_defer": false
+    },
+    {
+      "id": 11,
+      "title": "Settings + Onboarding — Goals, Units, Preferences",
+      "description": "First-run onboarding flow captures the user's fitness goal, unit preference, daily macro targets, and weekly workout target. All values editable in a Settings screen.",
+      "acceptance": [
+        "Onboarding triggers on first launch (no stored profile detected)",
+        "Step 1: goal selection — Lose Fat / Build Muscle / Maintain (sets macro target presets)",
+        "Step 2: unit preference — kg/lbs, kcal/kJ",
+        "Step 3: confirm/adjust macro targets (calories, protein, carbs, fat)",
+        "Step 4: weekly workout target (numeric stepper 1-7)",
+        "Settings screen exposes all onboarding fields for editing",
+        "Dietary preference field (Omnivore / Vegetarian / Vegan) stored for meal plan feature",
+        "All settings persist in localStorage"
+      ],
+      "status": "pending",
+      "mvp_defer": false
+    },
+    {
+      "id": 12,
+      "title": "SEO Meta + Deployment + Mobile PWA Manifest",
+      "description": "Production-ready deployment: Next.js metadata API for SEO, PWA manifest for mobile add-to-homescreen, Vercel deployment, GitHub repo creation.",
+      "acceptance": [
+        "layout.tsx exports metadata with title, description, og:image, og:title, twitter:card",
+        "manifest.json with name 'Pioline', short_name, icons (192x192, 512x512), theme_color matching accent, display: standalone",
+        "viewport meta tag configured for mobile (width=device-width, initial-scale=1, viewport-fit=cover)",
+        "npm run build passes with zero errors and zero warnings",
+        "Deployed to Vercel with live URL",
+        "GitHub repo created at nilsdev1473-dotcom/pioline and pushed"
+      ],
+      "status": "pending",
+      "mvp_defer": false
+    }
+  ]
+}
